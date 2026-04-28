@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PostFlow — Social Media Approval</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f5f5f7;
+  --bg2:#efefef;
+  --bg3:#e8e8ec;
+  --bg4:#e0e0e6;
+  --surface:#ffffff;
+  --surface2:#f9f9fb;
+  --border:rgba(0,0,0,.08);
+  --border2:rgba(0,0,0,.14);
+  --text:#111118;
+  --muted:#6b6b80;
+  --hint:#b0b0be;
+  --accent:#5b4fe8;
+  --accent2:#7c6aff;
+  --accent-glow:rgba(91,79,232,.15);
+  --green:#16a34a;--green-bg:rgba(22,163,74,.09);--green-text:#15803d;--green-border:rgba(22,163,74,.28);
+  --red:#dc2626;--red-bg:rgba(220,38,38,.08);--red-text:#b91c1c;--red-border:rgba(220,38,38,.25);
+  --amber-bg:rgba(217,119,6,.09);--amber-text:#b45309;--amber-border:rgba(217,119,6,.28);
+  --blue-bg:rgba(79,70,229,.08);--blue-text:#4338ca;
+  --li:#0077b5;--li-bg:rgba(0,119,181,.08);--li-text:#0369a1;--li-border:rgba(0,119,181,.28);
+  --ig:#e1306c;--ig-bg:rgba(225,48,108,.08);--ig-text:#be185d;--ig-border:rgba(225,48,108,.28);
+  --r:12px;--r-lg:16px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;font-size:14px;color:var(--text);background:var(--bg);min-height:100vh;overflow-x:hidden}
+
+/* ── TOPBAR ── */
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:0 28px;height:58px;background:rgba(255,255,255,.9);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;backdrop-filter:blur(16px)}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Syne',sans-serif;font-size:18px;font-weight:700;color:var(--text);letter-spacing:-.3px}
+.logo-icon{width:30px;height:30px;border-radius:8px;background:var(--accent);display:flex;align-items:center;justify-content:center}
+.logo-icon svg{width:16px;height:16px}
+.user-chip{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted)}
+.avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#c084fc);display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:600;flex-shrink:0;font-family:'Syne',sans-serif}
+
+/* ── TABS ── */
+.tabs{display:flex;gap:2px;padding:10px 28px;background:var(--bg2);border-bottom:1px solid var(--border);overflow-x:auto}
+.tab{padding:7px 18px;border-radius:8px;cursor:pointer;font-size:13px;color:var(--muted);border:1px solid transparent;white-space:nowrap;transition:all .2s;font-family:'Syne',sans-serif;font-weight:500;user-select:none;letter-spacing:.2px}
+.tab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.tab:hover:not(.active){background:var(--surface);border-color:var(--border2);color:var(--text)}
+
+/* ── VIEW ── */
+.view{display:none;padding:28px;max-width:1100px;margin:0 auto}
+.view.active{display:block}
+
+/* ── SECTION HEADING ── */
+.sec-head{font-family:'Syne',sans-serif;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted);margin-bottom:10px}
+
+/* ── CARDS ── */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:18px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+
+/* ── FORM ── */
+input[type=text],input[type=email],input[type=datetime-local],select,textarea{
+  width:100%;padding:10px 13px;border:1px solid var(--border2);border-radius:var(--r);
+  font-family:'Inter',sans-serif;font-size:13px;background:var(--bg3);color:var(--text);
+  outline:none;transition:border-color .2s}
+input:focus,select:focus,textarea:focus{border-color:var(--accent)}
+textarea{resize:vertical;min-height:110px;line-height:1.65}
+select{width:auto;cursor:pointer}
+.form-row{margin-bottom:13px}
+.form-label{font-size:11px;color:var(--muted);margin-bottom:6px;font-weight:500;display:block;font-family:'Syne',sans-serif;text-transform:uppercase;letter-spacing:.6px}
+::placeholder{color:var(--hint)}
+
+/* ── PLATFORMS ── */
+.platform-toggles{display:flex;gap:8px;margin-bottom:14px}
+.ptog{display:inline-flex;align-items:center;gap:7px;padding:7px 16px;border-radius:20px;cursor:pointer;font-size:12px;border:1px solid var(--border2);transition:all .2s;font-weight:500;color:var(--muted);user-select:none;font-family:'Syne',sans-serif}
+.ptog.li-on{background:var(--li-bg);border-color:var(--li-border);color:var(--li-text)}
+.ptog.ig-on{background:var(--ig-bg);border-color:var(--ig-border);color:var(--ig-text)}
+.ppill{font-size:10px;padding:2px 9px;border-radius:10px;font-weight:600;font-family:'Syne',sans-serif}
+.ppill-li{background:var(--li-bg);color:var(--li-text);border:1px solid var(--li-border)}
+.ppill-ig{background:var(--ig-bg);color:var(--ig-text);border:1px solid var(--ig-border)}
+
+/* ── UPLOAD ZONE ── */
+.upload-zone{border:1.5px dashed var(--border2);border-radius:var(--r-lg);min-height:140px;display:flex;align-items:center;justify-content:center;cursor:pointer;overflow:hidden;position:relative;background:var(--bg3);transition:border-color .25s,background .25s}
+.upload-zone:hover{border-color:var(--accent);background:rgba(124,106,255,.06)}
+.upload-zone input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.upload-placeholder{text-align:center;padding:28px;pointer-events:none}
+.upload-placeholder .uico{font-size:30px;margin-bottom:10px;display:block;opacity:.5}
+.upload-placeholder p{font-size:13px;color:var(--muted);line-height:1.6}
+.upload-placeholder span{color:var(--accent-text,var(--accent2))}
+.preview-wrap{width:100%;display:none;flex-direction:column}
+.preview-actions{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:var(--bg4);border-top:1px solid var(--border)}
+
+/* ── STARS ── */
+.rating-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.rating-item{background:var(--bg3);border-radius:var(--r);padding:10px 13px;border:1px solid var(--border)}
+.rating-label{font-size:11px;color:var(--muted);margin-bottom:7px;display:flex;justify-content:space-between;font-family:'Syne',sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:.5px}
+.stars{display:flex;gap:3px}
+.star{cursor:pointer;font-size:19px;line-height:1;color:var(--hint);transition:transform .1s,color .1s;user-select:none}
+.star.on{color:#f59e0b}
+.star:hover{transform:scale(1.25)}
+
+/* ── BUTTONS ── */
+.btn{display:inline-flex;align-items:center;gap:7px;padding:9px 20px;border-radius:var(--r);border:1px solid transparent;cursor:pointer;font-family:'Syne',sans-serif;font-size:12px;font-weight:600;transition:all .15s;user-select:none;letter-spacing:.3px}
+.btn-primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn-primary:hover{background:var(--accent2);transform:translateY(-1px)}
+.btn-secondary{background:var(--surface2);border-color:var(--border2);color:var(--text)}
+.btn-secondary:hover{background:var(--bg4);border-color:var(--border2)}
+.btn-success{background:var(--green-bg);color:var(--green-text);border-color:var(--green-border)}
+.btn-success:hover{background:rgba(34,197,94,.2)}
+.btn-danger{background:var(--red-bg);color:var(--red-text);border-color:var(--red-border)}
+.btn-danger:hover{background:rgba(239,68,68,.2)}
+.btn-warn{background:var(--amber-bg);color:var(--amber-text);border-color:var(--amber-border)}
+.btn-warn:hover{background:rgba(245,158,11,.2)}
+.btn-sm{padding:5px 13px;font-size:11px}
+.btn-xs{padding:4px 10px;font-size:11px}
+
+/* ── BADGES ── */
+.badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:10px;font-size:10px;font-weight:600;font-family:'Syne',sans-serif;letter-spacing:.4px;text-transform:uppercase}
+.b-pending{background:var(--amber-bg);color:var(--amber-text);border:1px solid var(--amber-border)}
+.b-review{background:var(--blue-bg);color:var(--blue-text);border:1px solid rgba(79,70,229,.2)}
+.b-approved{background:var(--green-bg);color:var(--green-text);border:1px solid var(--green-border)}
+.b-rejected{background:var(--red-bg);color:var(--red-text);border:1px solid var(--red-border)}
+
+/* ── STATS ── */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:22px}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:14px 16px}
+.stat-num{font-size:26px;font-weight:700;font-family:'Syne',sans-serif;color:var(--accent)}
+.stat-label{font-size:11px;color:var(--muted);margin-top:3px;font-family:'Syne',sans-serif;text-transform:uppercase;letter-spacing:.5px}
+
+/* ══════════════════════════════════════════
+   iPhone FRAME + SOCIAL PREVIEWS
+══════════════════════════════════════════ */
+.phone-preview-section{display:flex;gap:28px;align-items:flex-start;justify-content:center;padding:10px 0 4px}
+.phone-wrap{display:flex;flex-direction:column;align-items:center;gap:10px;flex:1;min-width:0}
+.phone-label{font-size:10px;font-family:'Syne',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:1px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.platform-dot-li{width:7px;height:7px;border-radius:50%;background:var(--li)}
+.platform-dot-ig{width:7px;height:7px;border-radius:50%;background:var(--ig)}
+
+/* iPhone shell */
+.iphone{position:relative;width:220px;border-radius:38px;background:#1a1a1a;padding:10px;border:2px solid #333;box-shadow:0 0 0 1px #111,0 24px 60px rgba(0,0,0,.7),inset 0 0 0 1px #2a2a2a}
+.iphone::before{content:'';position:absolute;top:14px;left:50%;transform:translateX(-50%);width:60px;height:6px;background:#111;border-radius:10px;z-index:10}
+.iphone::after{content:'';position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:72px;height:4px;background:#333;border-radius:10px}
+.iphone-screen{border-radius:30px;overflow:hidden;background:#000;position:relative}
+
+/* Status bar */
+.status-bar{display:flex;align-items:center;justify-content:space-between;padding:10px 16px 4px;background:#000;font-size:9px;font-weight:600;color:#fff;font-family:'Syne',sans-serif}
+.sb-time{font-size:11px;font-weight:700}
+.sb-icons{display:flex;align-items:center;gap:4px}
+.sb-icons svg{width:12px;height:12px;fill:#fff}
+
+/* ── LINKEDIN MOCK ── */
+.li-app{background:#f3f2ef;min-height:320px}
+.li-navbar{background:#fff;padding:8px 10px;display:flex;align-items:center;gap:8px;border-bottom:1px solid #e0e0e0}
+.li-nav-logo{color:#0077b5;font-weight:700;font-size:13px;font-family:'Syne',sans-serif}
+.li-nav-icons{margin-left:auto;display:flex;gap:8px}
+.li-nav-ico{width:18px;height:18px;background:#e0e0e0;border-radius:3px}
+.li-feed{padding:8px;background:#f3f2ef}
+.li-post-card{background:#fff;border-radius:8px;overflow:hidden;border:1px solid #e0e0e0}
+.li-post-header{padding:8px 10px;display:flex;align-items:center;gap:7px}
+.li-avatar{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#0077b5,#00a0dc);flex-shrink:0}
+.li-name{font-size:9px;font-weight:700;color:#000;font-family:'Syne',sans-serif;line-height:1.3}
+.li-title{font-size:7.5px;color:#666;margin-top:1px}
+.li-follow{margin-left:auto;font-size:7.5px;color:#0077b5;font-weight:600;border:1px solid #0077b5;padding:2px 6px;border-radius:12px;cursor:pointer;font-family:'Syne',sans-serif}
+.li-image-area{width:100%;aspect-ratio:1;background:#e8e8e8;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center}
+.li-image-area img{width:100%;height:100%;object-fit:cover}
+.li-no-img{font-size:10px;color:#999;text-align:center;font-family:'Syne',sans-serif}
+.li-post-body{padding:8px 10px}
+.li-caption{font-size:7.5px;color:#191919;line-height:1.5;max-height:36px;overflow:hidden}
+.li-actions{display:flex;gap:6px;padding:5px 10px 7px;border-top:1px solid #e0e0e0;margin-top:5px}
+.li-action{font-size:7px;color:#666;display:flex;align-items:center;gap:2px;font-family:'Syne',sans-serif;font-weight:500}
+.li-action svg{width:9px;height:9px;fill:#666}
+
+/* ── INSTAGRAM MOCK ── */
+.ig-app{background:#fff;min-height:320px}
+.ig-navbar{background:#fff;padding:8px 10px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #eee}
+.ig-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:13px;color:#000;letter-spacing:-.5px}
+.ig-nav-icons{display:flex;gap:8px}
+.ig-nav-ico{width:16px;height:16px}
+.ig-nav-ico svg{width:16px;height:16px;fill:none;stroke:#000;stroke-width:1.5}
+.ig-stories{display:flex;gap:7px;padding:8px 10px 5px;overflow:hidden}
+.ig-story{display:flex;flex-direction:column;align-items:center;gap:3px}
+.ig-story-ring{width:26px;height:26px;border-radius:50%;background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);padding:2px;flex-shrink:0}
+.ig-story-img{width:100%;height:100%;border-radius:50%;background:#ddd;border:1.5px solid #fff}
+.ig-story-name{font-size:6px;color:#000;font-family:'Syne',sans-serif;font-weight:500}
+.ig-post{border-bottom:1px solid #eee;padding-bottom:4px}
+.ig-post-header{padding:6px 10px;display:flex;align-items:center;gap:7px}
+.ig-avatar{width:24px;height:24px;border-radius:50%;border:2px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888) border-box;overflow:hidden;flex-shrink:0}
+.ig-avatar-inner{width:100%;height:100%;background:linear-gradient(135deg,#f09433,#bc1888);border-radius:50%}
+.ig-username{font-size:9px;font-weight:700;color:#000;font-family:'Syne',sans-serif}
+.ig-more{margin-left:auto;font-size:14px;color:#000;line-height:1}
+.ig-image-area{width:100%;aspect-ratio:1;background:#f0f0f0;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center}
+.ig-image-area img{width:100%;height:100%;object-fit:cover}
+.ig-no-img{font-size:10px;color:#999;text-align:center;font-family:'Syne',sans-serif}
+.ig-post-actions{padding:7px 10px 3px;display:flex;align-items:center;gap:8px}
+.ig-action svg{width:16px;height:16px;fill:none;stroke:#000;stroke-width:1.5}
+.ig-bookmark{margin-left:auto}
+.ig-bookmark svg{width:14px;height:14px;fill:none;stroke:#000;stroke-width:1.5}
+.ig-likes{font-size:8px;font-weight:700;color:#000;padding:0 10px;font-family:'Syne',sans-serif}
+.ig-caption-area{padding:2px 10px 6px}
+.ig-cap-text{font-size:7.5px;color:#000;line-height:1.5;max-height:30px;overflow:hidden}
+.ig-cap-text strong{font-weight:700;font-family:'Syne',sans-serif}
+
+/* ── POST CARDS (queue) ── */
+.post-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;margin-bottom:12px;transition:border-color .2s}
+.post-card:hover{border-color:var(--border2)}
+.post-card.approved-card{border-color:var(--green-border)}
+.post-card.rejected-card{border-color:var(--red-border)}
+.post-card-main{padding:14px 16px;display:grid;grid-template-columns:80px 1fr auto;gap:14px;align-items:start}
+.post-thumb{width:80px;height:80px;border-radius:var(--r);overflow:hidden;background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;border:1px solid var(--border)}
+.post-thumb img{width:100%;height:100%;object-fit:cover}
+.score-row{display:flex;align-items:center;gap:7px;font-size:11px;color:var(--muted);margin-bottom:4px}
+.score-bar-wrap{flex:1;height:3px;background:var(--bg3);border-radius:2px;overflow:hidden}
+.score-bar-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.draft-actions{border-top:1px solid var(--border);padding:10px 16px;display:flex;align-items:center;gap:8px;background:var(--bg3);flex-wrap:wrap}
+.ceo-comment-strip{border-top:1px solid var(--border);padding:10px 16px;display:flex;align-items:flex-start;gap:10px;background:var(--bg3)}
+
+/* ── SHARE URL ── */
+.share-panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:18px;margin-bottom:18px}
+.url-box{background:var(--bg3);border:1px solid var(--border2);border-radius:var(--r);padding:10px 13px;font-size:11px;font-family:monospace;word-break:break-all;color:var(--muted);max-height:72px;overflow-y:auto;line-height:1.6;margin-top:8px}
+.copy-btn{display:inline-flex;align-items:center;gap:6px;padding:7px 16px;border-radius:var(--r);background:var(--accent);color:#fff;border:none;font-family:'Syne',sans-serif;font-size:11px;font-weight:600;cursor:pointer;transition:all .2s;margin-top:8px;letter-spacing:.3px}
+.copy-btn:hover{background:var(--accent2);transform:translateY(-1px)}
+.copy-btn.copied{background:var(--green)}
+
+/* ── REVISE ── */
+.revise-overlay{background:rgba(0,0,0,.6);border-radius:var(--r-lg);padding:16px;display:none;margin-bottom:14px;backdrop-filter:blur(4px)}
+.revise-overlay.open{display:block}
+.revise-modal{background:var(--surface);border-radius:var(--r-lg);border:1px solid var(--border2);overflow:hidden}
+.revise-modal-header{padding:14px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.revise-modal-body{padding:18px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.revise-modal-footer{padding:13px 18px;border-top:1px solid var(--border);display:flex;gap:8px;justify-content:flex-end}
+.mini-rc-row{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px}
+.mini-rc{background:var(--bg3);border-radius:var(--r);padding:7px 4px;text-align:center;border:1px solid var(--border)}
+.mini-rc .rl{font-size:9px;color:var(--muted);margin-bottom:4px;font-family:'Syne',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+.mini-stars{display:flex;justify-content:center;gap:1px}
+.mstar{font-size:13px;cursor:pointer;color:var(--hint);user-select:none}
+.mstar.on{color:#f59e0b}
+
+/* ── CEO HEADER ── */
+.ceo-header{display:flex;align-items:center;gap:14px;padding:16px 20px;background:linear-gradient(135deg,#eef2ff,#f0ebff);border:1px solid rgba(91,79,232,.18);border-radius:var(--r-lg);margin-bottom:20px}
+.ceo-avatar-lg{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#c084fc);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:#fff;flex-shrink:0;font-family:'Syne',sans-serif}
+.ceo-hinfo h3{font-size:15px;font-weight:700;font-family:'Syne',sans-serif;color:var(--text);margin-bottom:2px}
+.ceo-hinfo p{font-size:12px;color:var(--muted)}
+
+/* ── APPROVAL CARDS ── */
+.approval-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;margin-bottom:16px;transition:border-color .2s}
+.approval-card.done-approved{border-color:var(--green-border)}
+.approval-card.done-rejected{border-color:var(--red-border)}
+.approval-img{width:100%;background:var(--bg3);min-height:120px;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:48px}
+.approval-img img{width:100%;height:auto;display:block;max-height:340px;object-fit:contain}
+.approval-body{padding:18px}
+.approval-footer{padding:13px 18px;border-top:1px solid var(--border);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ceo-rg{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:8px 0 16px}
+.ceo-rc{text-align:center;background:var(--bg3);border-radius:var(--r);padding:8px 4px;border:1px solid var(--border)}
+.ceo-rc .crl{font-size:9px;color:var(--muted);margin-bottom:5px;font-family:'Syne',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+.ceo-stars{display:flex;justify-content:center;gap:2px}
+.ceo-star{font-size:14px;cursor:pointer;color:var(--hint);user-select:none}
+.ceo-star.on{color:#f59e0b}
+.comment-area{background:var(--bg3);border-radius:var(--r);padding:13px}
+.comment-area textarea{background:var(--surface);min-height:80px;font-size:13px}
+.approved-stamp{display:inline-flex;align-items:center;gap:7px;background:var(--green-bg);color:var(--green-text);border:1px solid var(--green-border);border-radius:var(--r);padding:8px 15px;font-size:12px;font-weight:600;font-family:'Syne',sans-serif}
+.rejected-stamp{display:inline-flex;align-items:center;gap:7px;background:var(--red-bg);color:var(--red-text);border:1px solid var(--red-border);border-radius:var(--r);padding:8px 15px;font-size:12px;font-weight:600;font-family:'Syne',sans-serif}
+
+/* ── CEO REVIEW PAGE ── */
+#ceo-review-page{display:none;padding:28px;max-width:800px;margin:0 auto}
+#ceo-review-page.active{display:block}
+.ceo-page-header{background:linear-gradient(135deg,#eef2ff 0%,#f5f0ff 100%);border:1px solid rgba(91,79,232,.18);border-radius:var(--r-lg);padding:22px 28px;margin-bottom:24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.ceo-page-header h1{font-family:'Syne',sans-serif;font-size:24px;font-weight:800;color:var(--text);letter-spacing:-.5px}
+.ceo-page-header p{font-size:13px;color:var(--muted);margin-top:5px}
+.count-chip{background:rgba(91,79,232,.1);color:var(--accent);border:1px solid rgba(91,79,232,.22);border-radius:var(--r);padding:8px 16px;font-size:13px;font-weight:600;font-family:'Syne',sans-serif}
+
+/* ── SETTINGS ── */
+.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:700px}
+
+/* ── EMPTY STATE ── */
+.empty-state{text-align:center;padding:60px 20px;color:var(--muted)}
+.empty-icon{font-size:40px;margin-bottom:14px;opacity:.4}
+
+/* ── TOAST ── */
+#toast-wrap{position:fixed;bottom:22px;right:22px;z-index:9999;display:flex;flex-direction:column;gap:7px;pointer-events:none}
+.toast{background:var(--surface);border:1px solid var(--border2);color:var(--text);padding:11px 17px;border-radius:var(--r);font-size:13px;opacity:0;transform:translateY(8px);transition:all .3s;pointer-events:none;max-width:300px;font-family:'Inter',sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.1)}
+.toast.show{opacity:1;transform:translateY(0)}
+.toast.ok{border-color:var(--green-border);background:var(--green-bg);color:var(--green-text)}
+.toast.warn{border-color:var(--amber-border);background:var(--amber-bg);color:var(--amber-text)}
+
+/* ── EXPORT BUTTON ── */
+.export-btn{position:fixed;bottom:22px;left:22px;z-index:100;padding:12px 20px;background:var(--accent);color:#fff;border:none;border-radius:var(--r-lg);font-family:'Syne',sans-serif;font-size:13px;font-weight:600;cursor:pointer;box-shadow:0 4px 16px var(--accent-glow);transition:all .2s;display:flex;align-items:center;gap:8px}
+.export-btn:hover{background:var(--accent2);transform:translateY(-2px);box-shadow:0 6px 24px var(--accent-glow)}
+.export-btn:active{transform:translateY(0)}
+.export-btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+
+/* ── MISC ── */
+.divider{height:1px;background:var(--border);margin:14px 0}
+</style>
+</head>
+<body>
+
+<div id="manager-app">
+
+<div class="topbar">
+  <div class="logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><path d="M4 4h6v6H4z"/><path d="M14 4h6v6h-6z"/><path d="M4 14h6v6H4z"/><path d="M14 17h6M17 14v6"/></svg>
+    </div>
+    PostFlow
+  </div>
+  <div class="user-chip">
+    <span id="role-label">Social Media Manager</span>
+    <div class="avatar" id="mgr-avatar">SM</div>
+  </div>
+</div>
+
+<div class="tabs">
+  <div class="tab active" onclick="switchTab('create')">+ New post</div>
+  <div class="tab" onclick="switchTab('queue')">Post queue</div>
+  <div class="tab" onclick="switchTab('ceo')">CEO review</div>
+  <div class="tab" onclick="switchTab('settings')">Settings</div>
+</div>
+
+<!-- ══ CREATE ══ -->
+<div class="view active" id="view-create">
+  <div class="two-col">
+
+    <!-- LEFT: upload + preview phones -->
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="card">
+        <div class="sec-head">Visual upload</div>
+        <div class="upload-zone" id="upload-zone">
+          <input type="file" id="file-input" accept="image/*,video/*" onchange="handleUpload(event)">
+          <div class="upload-placeholder" id="upload-placeholder">
+            <span class="uico">🖼</span>
+            <p>Drop image or video<br><span>Browse files</span></p>
+          </div>
+          <div class="preview-wrap" id="preview-wrap">
+            <img id="preview-img" src="" alt="preview" style="width:100%;height:auto;max-height:220px;object-fit:cover;display:block">
+            <div class="preview-actions">
+              <span style="font-size:11px;color:var(--muted)" id="preview-name"></span>
+              <button class="btn btn-secondary btn-sm" onclick="clearUpload(event)">Remove</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- iPhone preview phones -->
+      <div class="card" id="phones-card">
+        <div class="sec-head" style="margin-bottom:16px">Platform preview</div>
+        <div class="phone-preview-section" id="phone-preview-section">
+          <div class="phone-wrap" id="wrap-li">
+            <div class="phone-label"><div class="platform-dot-li"></div>LinkedIn</div>
+            <div class="iphone" id="iphone-li">
+              <div class="iphone-screen">
+                <div class="status-bar">
+                  <span class="sb-time">9:41</span>
+                  <div class="sb-icons">
+                    <svg viewBox="0 0 24 24"><path d="M1.5 8.5C5.5 4.5 18.5 4.5 22.5 8.5"/><path d="M5 12c2.5-2.5 12-2.5 14 0"/><path d="M8.5 15.5c1.5-1.5 6.5-1.5 7 0"/><circle cx="12" cy="19" r="1" fill="#fff"/></svg>
+                    <svg viewBox="0 0 24 24"><rect x="2" y="7" width="14" height="10" rx="2"/><path d="M22 11v2a2 2 0 01-2 2h-2V9h2a2 2 0 012 2z"/></svg>
+                  </div>
+                </div>
+                <div class="li-app">
+                  <div class="li-navbar">
+                    <div class="li-nav-logo">in</div>
+                    <div class="li-nav-icons"><div class="li-nav-ico"></div><div class="li-nav-ico"></div><div class="li-nav-ico"></div></div>
+                  </div>
+                  <div class="li-feed">
+                    <div class="li-post-card">
+                      <div class="li-post-header">
+                        <div class="li-avatar"></div>
+                        <div>
+                          <div class="li-name" id="li-preview-name">Your Brand</div>
+                          <div class="li-title">Social Media · 1st</div>
+                        </div>
+                        <div class="li-follow">+ Follow</div>
+                      </div>
+                      <div class="li-image-area" id="li-img-area">
+                        <div class="li-no-img">Upload image to preview</div>
+                      </div>
+                      <div class="li-post-body">
+                        <div class="li-caption" id="li-caption-preview">Your caption will appear here…</div>
+                      </div>
+                      <div class="li-actions">
+                        <div class="li-action"><svg viewBox="0 0 24 24"><path d="M14 9V5a3 3 0 00-3-3l-4 9v11h11.28a2 2 0 002-1.7l1.38-9a2 2 0 00-2-2.3H14z"/><path d="M7 22H4a2 2 0 01-2-2v-7a2 2 0 012-2h3"/></svg>Like</div>
+                        <div class="li-action"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>Comment</div>
+                        <div class="li-action"><svg viewBox="0 0 24 24"><path d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>Share</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="phone-wrap" id="wrap-ig">
+            <div class="phone-label"><div class="platform-dot-ig"></div>Instagram</div>
+            <div class="iphone" id="iphone-ig">
+              <div class="iphone-screen">
+                <div class="status-bar" style="background:#fff;color:#000">
+                  <span class="sb-time" style="color:#000">9:41</span>
+                  <div class="sb-icons">
+                    <svg viewBox="0 0 24 24" style="width:12px;height:12px"><path d="M1.5 8.5C5.5 4.5 18.5 4.5 22.5 8.5" stroke="#000" stroke-width="2" fill="none"/><path d="M5 12c2.5-2.5 12-2.5 14 0" stroke="#000" stroke-width="2" fill="none"/><path d="M8.5 15.5c1.5-1.5 6.5-1.5 7 0" stroke="#000" stroke-width="2" fill="none"/><circle cx="12" cy="19" r="1" fill="#000"/></svg>
+                    <svg viewBox="0 0 24 24" style="width:12px;height:12px"><rect x="2" y="7" width="14" height="10" rx="2" fill="#000"/><path d="M22 11v2a2 2 0 01-2 2h-2V9h2a2 2 0 012 2z" fill="#000"/></svg>
+                  </div>
+                </div>
+                <div class="ig-app">
+                  <div class="ig-navbar">
+                    <div class="ig-logo">Instagram</div>
+                    <div class="ig-nav-icons">
+                      <div class="ig-nav-ico"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></div>
+                      <div class="ig-nav-ico"><svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></div>
+                    </div>
+                  </div>
+                  <div class="ig-stories">
+                    <div class="ig-story"><div class="ig-story-ring"><div class="ig-story-img"></div></div><span class="ig-story-name">Your story</span></div>
+                    <div class="ig-story"><div class="ig-story-ring"><div class="ig-story-img" style="background:#c8e6c9"></div></div><span class="ig-story-name">friend1</span></div>
+                    <div class="ig-story"><div class="ig-story-ring"><div class="ig-story-img" style="background:#bbdefb"></div></div><span class="ig-story-name">friend2</span></div>
+                    <div class="ig-story"><div class="ig-story-ring"><div class="ig-story-img" style="background:#f8bbd0"></div></div><span class="ig-story-name">friend3</span></div>
+                  </div>
+                  <div class="ig-post">
+                    <div class="ig-post-header">
+                      <div class="ig-avatar"><div class="ig-avatar-inner"></div></div>
+                      <div class="ig-username" id="ig-preview-name">yourbrand</div>
+                      <div class="ig-more">···</div>
+                    </div>
+                    <div class="ig-image-area" id="ig-img-area">
+                      <div class="ig-no-img">Upload image to preview</div>
+                    </div>
+                    <div class="ig-post-actions">
+                      <svg class="ig-action" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+                      <svg class="ig-action" viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+                      <svg class="ig-action" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                      <div class="ig-bookmark"><svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg></div>
+                    </div>
+                    <div class="ig-likes">1,248 likes</div>
+                    <div class="ig-caption-area">
+                      <div class="ig-cap-text"><strong id="ig-preview-name2">yourbrand</strong> <span id="ig-caption-preview">Your caption will appear here…</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: caption + platforms + rating -->
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="card">
+        <div class="sec-head">Platforms</div>
+        <div class="platform-toggles">
+          <div class="ptog li-on" id="ptog-li" onclick="togglePlatform('li')">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            LinkedIn
+          </div>
+          <div class="ptog" id="ptog-ig" onclick="togglePlatform('ig')">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+            Instagram
+          </div>
+        </div>
+        <div class="form-row">
+          <label class="form-label">Schedule (optional)</label>
+          <input type="datetime-local" id="schedule-time" style="width:100%">
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-head">Caption</div>
+        <textarea id="caption-input" placeholder="Write your caption…&#10;&#10;Use # for hashtags, @ for mentions" oninput="updateCaption()"></textarea>
+        <div style="display:flex;justify-content:flex-end;margin-top:5px">
+          <span id="char-count" style="font-size:11px;color:var(--muted)">0 / 2200</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-head">Self-rating</div>
+        <div class="rating-grid" id="rating-grid"></div>
+      </div>
+
+      <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap">
+        <button class="btn btn-secondary" onclick="saveDraft()">Save draft</button>
+        <button class="btn btn-primary" onclick="submitPost()">Submit for review →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ QUEUE ══ -->
+<div class="view" id="view-queue">
+  <div class="stats-row" id="stats-row"></div>
+  <div style="display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap">
+    <select id="filter-status" onchange="renderQueue()">
+      <option value="all">All statuses</option>
+      <option value="pending">Drafts</option>
+      <option value="review">In review</option>
+      <option value="approved">Approved by CEO</option>
+      <option value="rejected">Rejected</option>
+    </select>
+    <select id="filter-platform" onchange="renderQueue()">
+      <option value="all">All platforms</option>
+      <option value="li">LinkedIn</option>
+      <option value="ig">Instagram</option>
+    </select>
+  </div>
+  <div id="revise-overlay" class="revise-overlay"></div>
+  <div id="queue-list"></div>
+</div>
+
+<!-- ══ CEO REVIEW ══ -->
+<div class="view" id="view-ceo">
+  <div class="ceo-header">
+    <div class="ceo-avatar-lg" id="ceo-init">CEO</div>
+    <div class="ceo-hinfo">
+      <h3 id="ceo-name-display">CEO Review Portal</h3>
+      <p id="ceo-sub-display">Set CEO name in Settings</p>
+    </div>
+    <div style="margin-left:auto;background:rgba(91,79,232,.1);border:1px solid rgba(91,79,232,.22);border-radius:var(--r);padding:6px 13px;color:var(--accent);font-size:11px;font-weight:600;font-family:'Syne',sans-serif;letter-spacing:.5px">REVIEW PORTAL</div>
+  </div>
+
+  <div class="share-panel" id="share-panel" style="display:none">
+    <div style="display:flex;align-items:flex-start;gap:16px">
+      <div style="width:42px;height:42px;border-radius:10px;background:var(--blue-bg);border:1px solid rgba(79,70,229,.2);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--blue-text)" stroke-width="2"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>
+      </div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:13px;font-weight:600;font-family:'Syne',sans-serif;margin-bottom:3px">Share review link with CEO</div>
+        <div style="font-size:12px;color:var(--muted);margin-bottom:2px">All post data is encoded in the URL — the CEO opens it in any browser, no login needed.</div>
+        <div class="url-box" id="share-url-box">Generate URL to see it here</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="copy-btn" id="copy-btn" onclick="copyShareUrl()">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+            Copy link
+          </button>
+          <button class="btn btn-secondary btn-sm" onclick="generateShareUrl()">Regenerate</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="ceo-pending-list"></div>
+</div>
+
+<!-- ══ SETTINGS ══ -->
+<div class="view" id="view-settings">
+  <div class="settings-grid">
+    <div class="card">
+      <div class="sec-head">Team details</div>
+      <div class="form-row"><label class="form-label">Your name</label><input type="text" id="mgr-name" placeholder="Social media manager"></div>
+      <div class="form-row"><label class="form-label">Brand / company</label><input type="text" id="brand-name" placeholder="Acme Corp"></div>
+    </div>
+    <div class="card">
+      <div class="sec-head">CEO details</div>
+      <div class="form-row"><label class="form-label">CEO full name</label><input type="text" id="ceo-name" placeholder="e.g. Sarah Johnson"></div>
+    </div>
+  </div>
+  <div style="margin-top:14px"><button class="btn btn-primary" onclick="saveSettings()">Save settings</button></div>
+  <div class="card" style="margin-top:16px;max-width:700px;font-size:13px;color:var(--muted);line-height:1.8">
+    <div class="sec-head">Rating criteria</div>
+    Posts are evaluated on 5 dimensions: <span style="color:var(--text);font-weight:500">Visual</span>, <span style="color:var(--text);font-weight:500">Caption</span>, <span style="color:var(--text);font-weight:500">Brand</span>, <span style="color:var(--text);font-weight:500">Engagement</span>, and <span style="color:var(--text);font-weight:500">Call</span>. Both manager and CEO rate independently.
+  </div>
+</div>
+
+</div><!-- /manager-app -->
+
+<!-- ══ CEO STANDALONE REVIEW PAGE ══ -->
+<div id="ceo-review-page">
+  <div class="ceo-page-header">
+    <div>
+      <h1 id="ceo-page-title">PostFlow Review</h1>
+      <p id="ceo-page-subtitle">Review and action the posts below</p>
+    </div>
+    <div class="count-chip" id="ceo-post-count">0 posts</div>
+  </div>
+  <div id="ceo-review-cards"></div>
+</div>
+
+<div id="toast-wrap"></div>
+
+<!-- Export Button (always visible) -->
+<button id="export-btn" class="export-btn" onclick="exportToSharePoint()">📊 Export to SharePoint</button>
+
+<script>
+const CRITERIA=['Visual','Caption','Brand','Engagement','Call'];
+let posts=[],settings={ceoName:'',mgrName:'',brandName:''};
+let platforms={li:true,ig:false};
+let ratings={Visual:0,Caption:0,Brand:0,Engagement:0,Call:0};
+let uploadedImage=null,uploadedFileName='';
+let reviseId=null,reviseData={};
+let shareUrl='';
+
+/* ── BOOT ── */
+(function boot(){
+  const p=new URLSearchParams(window.location.search).get('review');
+  if(p){ document.getElementById('manager-app').style.display='none'; loadCEOPage(p); }
+  else{ renderStars('rating-grid',ratings); renderQueue(); renderStats(); renderCEOView(); updatePhonePreviews(); }
+})();
+
+/* ── ENCODE / DECODE ── */
+function enc(data){ try{ return btoa(unescape(encodeURIComponent(JSON.stringify(data)))); }catch(e){ return ''; } }
+function dec(str){ try{ return JSON.parse(decodeURIComponent(escape(atob(str)))); }catch(e){ return null; } }
+
+function buildPayload(){
+  const rp=posts.filter(p=>p.status==='review');
+  const images={};
+  const stripped=rp.map(p=>{ if(p.image) images[p.id]=p.image; const {image,...r}=p; return r; });
+  return {posts:stripped,images,settings};
+}
+
+function generateShareUrl(){
+  const rp=posts.filter(p=>p.status==='review');
+  if(!rp.length){ showToast('No posts in review to share','warn'); return; }
+  const encoded=enc(buildPayload());
+  const base=window.location.href.split('?')[0];
+  shareUrl=base+'?review='+encoded;
+  document.getElementById('share-url-box').textContent=shareUrl;
+  document.getElementById('share-panel').style.display='block';
+  showToast('Share URL generated','ok');
+}
+
+function copyShareUrl(){
+  if(!shareUrl){ generateShareUrl(); return; }
+  navigator.clipboard.writeText(shareUrl).then(()=>{
+    const btn=document.getElementById('copy-btn');
+    btn.classList.add('copied');
+    btn.innerHTML='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Copied!';
+    setTimeout(()=>{ btn.classList.remove('copied'); btn.innerHTML='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Copy link'; },2000);
+  }).catch(()=>{
+    const box=document.getElementById('share-url-box');
+    const r=document.createRange(); r.selectNodeContents(box);
+    window.getSelection().removeAllRanges(); window.getSelection().addRange(r);
+    showToast('URL selected — Ctrl+C to copy','ok');
+  });
+}
+
+/* ── CEO STANDALONE ── */
+function loadCEOPage(encoded){
+  const data=dec(encoded);
+  const page=document.getElementById('ceo-review-page');
+  page.classList.add('active');
+  if(!data||!data.posts){ document.getElementById('ceo-review-cards').innerHTML='<div class="empty-state"><div class="empty-icon">⚠️</div><p>Invalid or expired review link.</p></div>'; return; }
+  const{posts:rp,images={},settings:s={}}=data;
+  rp.forEach(p=>{ if(images[p.id]) p.image=images[p.id]; });
+  const ceoName=s.ceoName||'CEO'; const brand=s.brandName||'';
+  const count=rp.length;
+  document.getElementById('ceo-page-title').textContent='PostFlow'+(brand?' — '+brand:'');
+  document.getElementById('ceo-page-subtitle').textContent=`Hello${ceoName!=='CEO'?' '+ceoName:''}! Please review and action the posts below.`;
+  document.getElementById('ceo-post-count').textContent=count+(count===1?' post':' posts');
+  const ceoStates={};
+  rp.forEach(p=>{ ceoStates[p.id]={ratings:{},comment:'',status:'pending'}; });
+
+  function renderCards(){
+    const c=document.getElementById('ceo-review-cards');
+    if(!rp.length){ c.innerHTML='<div class="empty-state"><div class="empty-icon">✅</div><p>No posts to review.</p></div>'; return; }
+    c.innerHTML=rp.map(p=>{
+      const cs=ceoStates[p.id]; const done=cs.status!=='pending';
+      const pills=[p.platforms&&p.platforms.li?'<span class="ppill ppill-li">LinkedIn</span>':'',
+                   p.platforms&&p.platforms.ig?'<span class="ppill ppill-ig">Instagram</span>':''].join('');
+      return `<div class="approval-card ${cs.status==='approved'?'done-approved':cs.status==='rejected'?'done-rejected':''}" id="ccard-${p.id}">
+        <div class="approval-img">${p.image?`<img src="${p.image}" alt="">`:'🖼'}</div>
+        <div class="approval-body">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap">
+            ${pills}
+            <span style="font-size:11px;color:var(--muted)">${new Date(p.createdAt).toLocaleDateString()}</span>
+            ${p.scheduled?`<span style="font-size:11px;color:var(--accent)">⏰ ${new Date(p.scheduled).toLocaleString()}</span>`:''}
+          </div>
+          <p style="font-size:14px;line-height:1.75;margin-bottom:16px">${p.caption}</p>
+          <div class="sec-head">Manager's self-rating</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px">
+            ${CRITERIA.map(k=>`<span style="font-size:11px;background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:3px 9px;font-family:'Syne',sans-serif"><span style="font-weight:600">${k}</span>: ${'★'.repeat(p.ratings&&p.ratings[k]||0)}${'☆'.repeat(5-(p.ratings&&p.ratings[k]||0))}</span>`).join('')}
+          </div>
+          <div class="sec-head">Your rating</div>
+          <div class="ceo-rg" id="cgrid-${p.id}">
+            ${CRITERIA.map(k=>`<div class="ceo-rc"><div class="crl">${k}</div><div class="ceo-stars">${[1,2,3,4,5].map(s=>`<span class="ceo-star ${(cs.ratings[k]||0)>=s?'on':''}" onclick="ceoPgRate('${p.id}','${k}',${s})">★</span>`).join('')}</div></div>`).join('')}
+          </div>
+          <div class="sec-head">Your comment</div>
+          <div class="comment-area"><textarea id="cmt-${p.id}" placeholder="Add feedback or instructions for the team…" rows="3" oninput="ceoPgComment('${p.id}',this.value)">${cs.comment}</textarea></div>
+        </div>
+        <div class="approval-footer" id="cfooter-${p.id}">
+          ${done?(cs.status==='approved'?`<div class="approved-stamp">✓ Approved by ${ceoName}</div>`:`<div class="rejected-stamp">✗ Rejected</div>`)
+            :`<button class="btn btn-success" onclick="ceoPgApprove('${p.id}','${ceoName}')">✓ Approved by CEO</button>
+              <button class="btn btn-danger" onclick="ceoPgReject('${p.id}')">✗ Reject</button>`}
+          <span style="margin-left:auto;font-size:12px;color:var(--muted)">Your avg: <strong style="color:var(--text)">${avgR(cs.ratings)}/5</strong></span>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  window.ceoPgRate=function(pid,key,val){ ceoStates[pid].ratings[key]=val; const g=document.getElementById('cgrid-'+pid); if(g) g.querySelectorAll('.ceo-stars').forEach((row,i)=>{ const k=CRITERIA[i]; row.querySelectorAll('.ceo-star').forEach((star,si)=>{ star.classList.toggle('on',(ceoStates[pid].ratings[k]||0)>=si+1); }); }); document.getElementById('cfooter-'+pid).querySelector('span').innerHTML=`Your avg: <strong style="color:var(--text)">${avgR(ceoStates[pid].ratings)}/5</strong>`; };
+  window.ceoPgComment=function(pid,val){ ceoStates[pid].comment=val; };
+  window.ceoPgApprove=function(pid,cn){ ceoStates[pid].status='approved'; const card=document.getElementById('ccard-'+pid); const footer=document.getElementById('cfooter-'+pid); if(card) card.classList.add('done-approved'); if(footer) footer.innerHTML=`<div class="approved-stamp">✓ Approved by ${cn}</div><span style="margin-left:auto;font-size:12px;color:var(--green-text)">Your avg: <strong>${avgR(ceoStates[pid].ratings)}/5</strong></span>`; showToast('Post approved ✓','ok'); };
+  window.ceoPgReject=function(pid){ ceoStates[pid].status='rejected'; const card=document.getElementById('ccard-'+pid); const footer=document.getElementById('cfooter-'+pid); if(card) card.classList.add('done-rejected'); if(footer) footer.innerHTML=`<div class="rejected-stamp">✗ Rejected</div><span style="margin-left:auto;font-size:12px;color:var(--muted)">Your avg: <strong>${avgR(ceoStates[pid].ratings)}/5</strong></span>`; showToast('Post rejected','warn'); };
+  renderCards();
+}
+
+/* ── PHONE PREVIEWS ── */
+function updatePhonePreviews(){
+  const cap=document.getElementById('caption-input')?.value||'';
+  const brandHandle=(settings.brandName||'yourbrand').toLowerCase().replace(/\s+/g,'');
+  const brandName=settings.brandName||'Your Brand';
+
+  // LinkedIn
+  const liName=document.getElementById('li-preview-name');
+  const liCap=document.getElementById('li-caption-preview');
+  const liImg=document.getElementById('li-img-area');
+  const wrapLi=document.getElementById('wrap-li');
+  if(liName) liName.textContent=brandName;
+  if(liCap) liCap.textContent=cap||'Your caption will appear here…';
+  if(liImg){ if(uploadedImage){ liImg.innerHTML=`<img src="${uploadedImage}" alt="">`; } else { liImg.innerHTML='<div class="li-no-img">Upload image to preview</div>'; } }
+  if(wrapLi) wrapLi.style.display=platforms.li?'flex':'none';
+
+  // Instagram
+  const igName=document.getElementById('ig-preview-name');
+  const igName2=document.getElementById('ig-preview-name2');
+  const igCap=document.getElementById('ig-caption-preview');
+  const igImg=document.getElementById('ig-img-area');
+  const wrapIg=document.getElementById('wrap-ig');
+  if(igName) igName.textContent=brandHandle;
+  if(igName2) igName2.textContent=brandHandle;
+  if(igCap) igCap.textContent=cap||'Your caption will appear here…';
+  if(igImg){ if(uploadedImage){ igImg.innerHTML=`<img src="${uploadedImage}" alt="">`; } else { igImg.innerHTML='<div class="ig-no-img">Upload image to preview</div>'; } }
+  if(wrapIg) wrapIg.style.display=platforms.ig?'flex':'none';
+
+  // hide whole phones section if no platform selected
+  const ps=document.getElementById('phone-preview-section');
+  if(ps) ps.style.display=(!platforms.li&&!platforms.ig)?'none':'flex';
+}
+
+/* ── UPLOAD ── */
+function handleUpload(e){
+  const f=e.target.files[0]; if(!f) return;
+  uploadedFileName=f.name;
+  const reader=new FileReader();
+  reader.onload=ev=>{
+    uploadedImage=ev.target.result;
+    document.getElementById('preview-img').src=uploadedImage;
+    document.getElementById('preview-name').textContent=f.name;
+    document.getElementById('upload-placeholder').style.display='none';
+    const pw=document.getElementById('preview-wrap'); pw.style.display='flex'; pw.style.flexDirection='column';
+    const uz=document.getElementById('upload-zone'); uz.style.minHeight='unset'; uz.style.background='none'; uz.style.border='none'; uz.style.cursor='default';
+    document.querySelector('#upload-zone input[type=file]').style.display='none';
+    updatePhonePreviews();
+  };
+  reader.readAsDataURL(f);
+}
+
+function handleReviseUpload(e){
+  const f=e.target.files[0]; if(!f) return;
+  const reader=new FileReader();
+  reader.onload=ev=>{ reviseData.image=ev.target.result; reviseData.imageName=f.name; const img=document.getElementById('revise-preview-img'); const ph=document.getElementById('revise-img-ph'); if(img){ img.src=ev.target.result; img.style.display='block'; } if(ph) ph.style.display='none'; };
+  reader.readAsDataURL(f);
+}
+
+function clearUpload(e){
+  e&&e.stopPropagation&&e.stopPropagation();
+  uploadedImage=null; uploadedFileName='';
+  document.getElementById('preview-wrap').style.display='none';
+  document.getElementById('upload-placeholder').style.display='block';
+  document.getElementById('preview-img').src='';
+  const uz=document.getElementById('upload-zone'); uz.style.minHeight='140px'; uz.style.background=''; uz.style.border=''; uz.style.cursor='pointer';
+  document.querySelector('#upload-zone input[type=file]').style.display='block';
+  document.getElementById('file-input').value='';
+  updatePhonePreviews();
+}
+
+function togglePlatform(p){
+  platforms[p]=!platforms[p];
+  document.getElementById('ptog-'+p).className='ptog'+(platforms[p]?' '+(p==='li'?'li-on':'ig-on'):'');
+  updatePhonePreviews();
+}
+
+function updateCaption(){
+  const v=document.getElementById('caption-input').value;
+  document.getElementById('char-count').textContent=v.length+' / 2200';
+  updatePhonePreviews();
+}
+
+/* ── STARS ── */
+function renderStars(cid,robj){
+  const c=document.getElementById(cid); if(!c) return;
+  c.innerHTML=CRITERIA.map(k=>`<div class="rating-item"><div class="rating-label"><span>${k}</span><span style="font-weight:600">${robj[k]>0?robj[k]+'/5':'—'}</span></div><div class="stars">${[1,2,3,4,5].map(s=>`<span class="star ${robj[k]>=s?'on':''}" onclick="setStar('${cid}','${k}',${s})">★</span>`).join('')}</div></div>`).join('');
+}
+
+function setStar(gid,key,val){
+  if(gid==='rating-grid'){ ratings[key]=val; renderStars('rating-grid',ratings); }
+  else if(gid.startsWith('cr-')){ const p=posts.find(x=>x.id==gid.replace('cr-','')); if(p){ if(!p.ceoRatings) p.ceoRatings={}; p.ceoRatings[key]=val; renderCEOView(); } }
+  else if(gid==='revise-rating'){ reviseData.ratings=reviseData.ratings||{Visual:0,Caption:0,Brand:0,Engagement:0,Call:0}; reviseData.ratings[key]=val; renderReviseStars(); }
+}
+
+function renderReviseStars(){
+  const c=document.getElementById('revise-rating-row'); if(!c) return;
+  const r=reviseData.ratings||{};
+  c.innerHTML=CRITERIA.map(k=>`<div class="mini-rc"><div class="rl">${k}</div><div class="mini-stars">${[1,2,3,4,5].map(s=>`<span class="mstar ${(r[k]||0)>=s?'on':''}" onclick="setStar('revise-rating','${k}',${s})">★</span>`).join('')}</div></div>`).join('');
+}
+
+function avgR(r){ const v=Object.values(r||{}).filter(x=>x>0); return v.length?(v.reduce((a,b)=>a+b,0)/v.length).toFixed(1):'—'; }
+
+/* ── SUBMIT / DRAFT ── */
+function submitPost(){
+  const cap=document.getElementById('caption-input').value.trim();
+  if(!cap){ showToast('Please write a caption first','warn'); return; }
+  if(!platforms.li&&!platforms.ig){ showToast('Select at least one platform','warn'); return; }
+  posts.unshift({ id:Date.now(), image:uploadedImage, imageName:uploadedFileName, caption:cap, platforms:{...platforms}, ratings:{...ratings}, ceoRatings:{}, ceoComment:'', status:'review', createdAt:new Date().toISOString(), scheduled:document.getElementById('schedule-time').value });
+  showToast('Post submitted for CEO review','ok'); resetCreator(); switchTab('ceo');
+}
+
+function saveDraft(){
+  const cap=document.getElementById('caption-input').value.trim();
+  posts.unshift({ id:Date.now(), image:uploadedImage, imageName:uploadedFileName, caption:cap||'(No caption)', platforms:{...platforms}, ratings:{...ratings}, ceoRatings:{}, ceoComment:'', status:'pending', createdAt:new Date().toISOString(), scheduled:'' });
+  showToast('Draft saved','ok'); resetCreator(); switchTab('queue');
+}
+
+function resetCreator(){
+  uploadedImage=null; uploadedFileName='';
+  document.getElementById('caption-input').value='';
+  document.getElementById('char-count').textContent='0 / 2200';
+  document.getElementById('schedule-time').value='';
+  ratings={Visual:0,Caption:0,Brand:0,Engagement:0,Call:0};
+  clearUpload(null); renderStars('rating-grid',ratings); updatePhonePreviews();
+}
+
+/* ── QUEUE ── */
+function renderQueue(){
+  const sf=document.getElementById('filter-status')?.value||'all';
+  const pf=document.getElementById('filter-platform')?.value||'all';
+  const filtered=posts.filter(p=>{ if(sf!=='all'&&p.status!==sf) return false; if(pf!=='all'&&!p.platforms[pf]) return false; return true; });
+  const el=document.getElementById('queue-list'); if(!el) return;
+  if(!filtered.length){ el.innerHTML='<div class="empty-state"><div class="empty-icon">📭</div><p>No posts found</p></div>'; renderStats(); return; }
+  const bmap={pending:'b-pending',review:'b-review',approved:'b-approved',rejected:'b-rejected'};
+  const blbl={pending:'draft',review:'in review',approved:'approved by CEO',rejected:'rejected'};
+  el.innerHTML=filtered.map(p=>`
+    <div class="post-card ${p.status==='approved'?'approved-card':p.status==='rejected'?'rejected-card':''}">
+      <div class="post-card-main">
+        <div class="post-thumb">${p.image?`<img src="${p.image}" alt="">`:'🖼'}</div>
+        <div style="min-width:0">
+          <div style="display:flex;align-items:center;gap:6px;margin-bottom:7px;flex-wrap:wrap">
+            <span class="badge ${bmap[p.status]}">${blbl[p.status]}</span>
+            ${p.platforms.li?'<span class="ppill ppill-li">LinkedIn</span>':''}
+            ${p.platforms.ig?'<span class="ppill ppill-ig">Instagram</span>':''}
+            <span style="font-size:11px;color:var(--muted)">${new Date(p.createdAt).toLocaleDateString()}</span>
+            ${p.scheduled?`<span style="font-size:11px;color:var(--accent)">⏰ ${new Date(p.scheduled).toLocaleDateString()}</span>`:''}
+          </div>
+          <p style="font-size:13px;line-height:1.55;margin-bottom:9px;color:var(--text)">${p.caption.substring(0,120)}${p.caption.length>120?'...':''}</p>
+          ${CRITERIA.slice(0,3).map(k=>`<div class="score-row"><span style="min-width:64px;font-size:11px">${k}</span><div class="score-bar-wrap"><div class="score-bar-fill" style="width:${(p.ratings[k]||0)*20}%"></div></div><span style="min-width:28px;text-align:right;font-weight:600;font-size:11px">${p.ratings[k]||0}/5</span></div>`).join('')}
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end;flex-shrink:0">
+          <div style="font-size:22px;font-weight:700;font-family:'Syne',sans-serif;color:var(--accent)">${avgR(p.ratings)}</div>
+          <div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;font-family:'Syne',sans-serif">avg</div>
+          <button class="btn btn-secondary btn-sm" onclick="deletePost(${p.id})">Delete</button>
+        </div>
+      </div>
+      ${p.status==='pending'?`<div class="draft-actions">
+        <span style="font-size:11px;color:var(--muted);font-weight:600;font-family:'Syne',sans-serif;text-transform:uppercase;letter-spacing:.5px;margin-right:4px">Actions:</span>
+        <button class="btn btn-secondary btn-sm" onclick="openRevise(${p.id})">✏️ Revise</button>
+        <button class="btn btn-warn btn-sm" onclick="showToast('Draft already saved','ok')">💾 Save draft</button>
+        <button class="btn btn-primary btn-sm" onclick="submitDraft(${p.id})">Submit for review →</button>
+      </div>`:''}
+      ${p.ceoComment?`<div class="ceo-comment-strip">
+        <div class="avatar" style="width:28px;height:28px;font-size:10px;background:var(--blue-bg);color:var(--blue-text)">${(settings.ceoName||'CEO').split(' ').map(w=>w[0]).join('').substring(0,2).toUpperCase()}</div>
+        <div><div style="font-size:11px;font-weight:600;color:var(--muted);margin-bottom:3px;font-family:'Syne',sans-serif;text-transform:uppercase;letter-spacing:.5px">${settings.ceoName||'CEO'}</div><div style="font-size:13px;line-height:1.6;color:var(--text)">${p.ceoComment}</div></div>
+      </div>`:''}
+    </div>`).join('');
+  renderStats();
+}
+
+function submitDraft(id){ const p=posts.find(x=>x.id==id); if(p) p.status='review'; renderQueue(); renderCEOView(); renderStats(); showToast('Post submitted for CEO review','ok'); }
+function deletePost(id){ posts=posts.filter(p=>p.id!==id); if(reviseId==id) closeRevise(); renderQueue(); renderCEOView(); renderStats(); }
+
+function renderStats(){
+  const el=document.getElementById('stats-row'); if(!el) return;
+  el.innerHTML=[{n:posts.length,l:'Total'},{n:posts.filter(p=>p.status==='pending').length,l:'Drafts'},{n:posts.filter(p=>p.status==='review').length,l:'In review'},{n:posts.filter(p=>p.status==='approved').length,l:'Approved'}].map(s=>`<div class="stat-card"><div class="stat-num">${s.n}</div><div class="stat-label">${s.l}</div></div>`).join('');
+}
+
+/* ── REVISE ── */
+function openRevise(id){
+  const p=posts.find(x=>x.id==id); if(!p) return;
+  reviseId=id; reviseData={image:p.image,imageName:p.imageName,caption:p.caption,platforms:{...p.platforms},ratings:{...p.ratings},scheduled:p.scheduled||''};
+  const ov=document.getElementById('revise-overlay');
+  ov.innerHTML=`<div class="revise-modal"><div class="revise-modal-header"><span style="font-size:14px;font-weight:700;font-family:'Syne',sans-serif">Revise draft</span><button class="btn btn-secondary btn-sm" onclick="closeRevise()">✕ Cancel</button></div><div class="revise-modal-body"><div><div class="sec-head">Visual</div>${p.image?`<img id="revise-preview-img" src="${p.image}" style="width:100%;border-radius:var(--r);height:auto;display:block" alt="">`:`<div id="revise-img-ph" style="width:100%;min-height:120px;background:var(--bg3);border-radius:var(--r);display:flex;align-items:center;justify-content:center;font-size:30px;border:1px solid var(--border)">🖼</div><img id="revise-preview-img" src="" style="width:100%;border-radius:var(--r);height:auto;display:none" alt="">`}<div style="border:1.5px dashed var(--border2);border-radius:var(--r);padding:10px;text-align:center;cursor:pointer;position:relative;background:var(--bg3);margin-top:8px"><input type="file" accept="image/*,video/*" onchange="handleReviseUpload(event)" style="position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%"><span style="font-size:12px;color:var(--muted)">Replace image</span></div><div style="margin-top:12px"><div class="sec-head">Platforms</div><div class="platform-toggles"><div class="ptog ${p.platforms.li?'li-on':''}" id="rptog-li" onclick="toggleRevisePlatform('li')"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</div><div class="ptog ${p.platforms.ig?'ig-on':''}" id="rptog-ig" onclick="toggleRevisePlatform('ig')"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>Instagram</div></div><div class="sec-head">Schedule</div><input type="datetime-local" id="revise-schedule" value="${p.scheduled||''}" style="width:100%"></div></div><div><div class="sec-head">Caption</div><textarea id="revise-caption" rows="5" style="min-height:90px;font-size:13px" oninput="document.getElementById('rcc').textContent=this.value.length+' / 2200'">${p.caption}</textarea><div style="display:flex;justify-content:flex-end;margin-top:3px;margin-bottom:10px"><span id="rcc" style="font-size:11px;color:var(--muted)">${p.caption.length} / 2200</span></div><div class="sec-head">Self-rating</div><div class="mini-rc-row" id="revise-rating-row"></div></div></div><div class="revise-modal-footer"><button class="btn btn-secondary" onclick="saveReviseAsDraft()">💾 Save draft</button><button class="btn btn-primary" onclick="saveReviseAndSubmit()">Submit for review →</button></div></div>`;
+  ov.classList.add('open'); renderReviseStars();
+}
+
+function toggleRevisePlatform(p){ reviseData.platforms=reviseData.platforms||{li:false,ig:false}; reviseData.platforms[p]=!reviseData.platforms[p]; const el=document.getElementById('rptog-'+p); if(el) el.className='ptog'+(reviseData.platforms[p]?' '+(p==='li'?'li-on':'ig-on'):''); }
+function closeRevise(){ reviseId=null; reviseData={}; const ov=document.getElementById('revise-overlay'); ov.classList.remove('open'); ov.innerHTML=''; }
+function applyRevise(){ reviseData.caption=document.getElementById('revise-caption')?.value?.trim()||''; reviseData.scheduled=document.getElementById('revise-schedule')?.value||''; return reviseData.caption; }
+function saveReviseAsDraft(){ const cap=applyRevise(); const p=posts.find(x=>x.id==reviseId); if(p){ Object.assign(p,{image:reviseData.image!==undefined?reviseData.image:p.image,imageName:reviseData.imageName||p.imageName,caption:cap||p.caption,platforms:{...reviseData.platforms},ratings:{...reviseData.ratings},scheduled:reviseData.scheduled,status:'pending'}); } closeRevise(); renderQueue(); renderStats(); showToast('Draft updated','ok'); }
+function saveReviseAndSubmit(){ const cap=applyRevise(); if(!cap){ showToast('Please write a caption','warn'); return; } const p=posts.find(x=>x.id==reviseId); if(p){ Object.assign(p,{image:reviseData.image!==undefined?reviseData.image:p.image,imageName:reviseData.imageName||p.imageName,caption:cap,platforms:{...reviseData.platforms},ratings:{...reviseData.ratings},scheduled:reviseData.scheduled,status:'review'}); } closeRevise(); renderQueue(); renderCEOView(); renderStats(); showToast('Draft updated and submitted','ok'); }
+
+/* ── CEO VIEW (manager side) ── */
+function renderCEOView(){
+  const pending=posts.filter(p=>p.status==='review');
+  const sp=document.getElementById('share-panel'); if(sp) sp.style.display=pending.length?'block':'none';
+  const el=document.getElementById('ceo-pending-list'); if(!el) return;
+  if(!pending.length){ el.innerHTML='<div class="empty-state"><div class="empty-icon">✅</div><p>No posts pending review.</p><p style="font-size:12px;margin-top:6px;color:var(--muted)">Submit posts then share the URL with the CEO.</p></div>'; return; }
+  el.innerHTML=pending.map(p=>`
+    <div class="approval-card" id="acard-${p.id}">
+      <div class="approval-img">${p.image?`<img src="${p.image}" alt="">`:'🖼'}</div>
+      <div class="approval-body">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap">
+          ${p.platforms.li?'<span class="ppill ppill-li">LinkedIn</span>':''}
+          ${p.platforms.ig?'<span class="ppill ppill-ig">Instagram</span>':''}
+          <span style="font-size:11px;color:var(--muted)">${new Date(p.createdAt).toLocaleString()}</span>
+          ${p.scheduled?`<span style="font-size:11px;color:var(--accent)">Scheduled: ${new Date(p.scheduled).toLocaleString()}</span>`:''}
+        </div>
+        <p style="font-size:13px;line-height:1.7;margin-bottom:16px">${p.caption}</p>
+        <div class="sec-head">Manager's self-rating</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px">${CRITERIA.map(k=>`<span style="font-size:11px;background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:3px 9px;font-family:'Syne',sans-serif"><strong>${k}</strong>: ${'★'.repeat(p.ratings[k]||0)}${'☆'.repeat(5-(p.ratings[k]||0))}</span>`).join('')}</div>
+        <div class="sec-head">CEO rating</div>
+        <div class="ceo-rg">${CRITERIA.map(k=>`<div class="ceo-rc"><div class="crl">${k}</div><div class="ceo-stars">${[1,2,3,4,5].map(s=>`<span class="ceo-star ${(p.ceoRatings[k]||0)>=s?'on':''}" onclick="setStar('cr-${p.id}','${k}',${s})">★</span>`).join('')}</div></div>`).join('')}</div>
+        <div class="sec-head">CEO comments</div>
+        <div class="comment-area"><textarea id="cc-${p.id}" placeholder="CEO feedback…" rows="3" oninput="posts.find(x=>x.id==${p.id}).ceoComment=this.value">${p.ceoComment||''}</textarea></div>
+      </div>
+      <div class="approval-footer">
+        <button class="btn btn-success" onclick="ceoApprove(${p.id})">✓ Approved by CEO</button>
+        <button class="btn btn-danger" onclick="ceoReject(${p.id})">✗ Reject</button>
+        <span style="margin-left:auto;font-size:12px;color:var(--muted)">CEO avg: <strong style="color:var(--text)">${avgR(p.ceoRatings)}/5</strong></span>
+      </div>
+    </div>`).join('');
+}
+
+function ceoApprove(id){
+  const p=posts.find(x=>x.id==id); if(!p) return; p.status='approved';
+  const card=document.getElementById('acard-'+id);
+  if(card){ card.classList.add('done-approved'); const f=card.querySelector('.approval-footer'); f.innerHTML=`<div class="approved-stamp">✓ Approved by ${settings.ceoName||'CEO'}</div><span style="margin-left:auto;font-size:12px;color:var(--green-text)">CEO avg: <strong>${avgR(p.ceoRatings)}/5</strong></span>`; setTimeout(()=>{ card.style.transition='opacity .4s,transform .4s'; card.style.opacity='0'; card.style.transform='translateY(-8px)'; setTimeout(()=>{ renderCEOView(); renderQueue(); },430); },1200); }
+  showToast(`Approved by ${settings.ceoName||'CEO'} ✓`,'ok'); renderStats();
+}
+
+function ceoReject(id){
+  const p=posts.find(x=>x.id==id); if(!p) return; p.status='rejected';
+  const card=document.getElementById('acard-'+id);
+  if(card){ card.classList.add('done-rejected'); setTimeout(()=>{ card.style.transition='opacity .4s,transform .4s'; card.style.opacity='0'; card.style.transform='translateY(-8px)'; setTimeout(()=>{ renderCEOView(); renderQueue(); },430); },400); }
+  showToast('Post rejected','warn'); renderStats();
+}
+
+/* ── SETTINGS ── */
+function saveSettings(){
+  settings.ceoName=document.getElementById('ceo-name').value.trim();
+  settings.mgrName=document.getElementById('mgr-name').value.trim();
+  settings.brandName=document.getElementById('brand-name').value.trim();
+  if(settings.ceoName){ document.getElementById('ceo-name-display').textContent=settings.ceoName; document.getElementById('ceo-sub-display').textContent=settings.brandName||'Review portal'; document.getElementById('ceo-init').textContent=settings.ceoName.split(' ').map(w=>w[0]).join('').substring(0,2).toUpperCase(); }
+  if(settings.mgrName){ document.getElementById('role-label').textContent=settings.mgrName; document.getElementById('mgr-avatar').textContent=settings.mgrName.split(' ').map(w=>w[0]).join('').substring(0,2).toUpperCase(); }
+  updatePhonePreviews();
+  showToast('Settings saved','ok');
+}
+
+/* ── TABS ── */
+function switchTab(t){
+  document.querySelectorAll('.tab').forEach((el,i)=>{ el.classList.toggle('active',['create','queue','ceo','settings'][i]===t); });
+  document.querySelectorAll('.view').forEach(el=>el.classList.remove('active'));
+  document.getElementById('view-'+t).classList.add('active');
+  if(t==='queue') renderQueue();
+  if(t==='ceo'){ renderCEOView(); generateShareUrl(); }
+}
+
+/* ── TOAST ── */
+function showToast(msg,type){
+  const wrap=document.getElementById('toast-wrap');
+  const d=document.createElement('div'); d.className='toast'+(type?' '+type:'');
+  d.textContent=msg; wrap.appendChild(d);
+  requestAnimationFrame(()=>{ requestAnimationFrame(()=>{ d.classList.add('show'); }); });
+  setTimeout(()=>{ d.classList.remove('show'); setTimeout(()=>d.remove(),400); },2800);
+}
+
+/* ── EXPORT TO SHAREPOINT ── */
+async function exportToSharePoint(){
+  const btn=document.getElementById('export-btn');
+  if(!btn) return;
+  
+  // Filter posts that have been approved or rejected (have CEO review data)
+  const reviewedPosts = posts.filter(p => p.status === 'approved' || p.status === 'rejected');
+  
+  if(reviewedPosts.length === 0){
+    showToast('No reviewed posts to export','warn');
+    return;
+  }
+  
+  btn.disabled = true;
+  btn.textContent = 'Exporting...';
+  
+  try {
+    // Add manager and CEO names from settings
+    const postsWithNames = reviewedPosts.map(p => ({
+      ...p,
+      managerName: settings.mgrName || 'Manager',
+      ceoName: settings.ceoName || 'CEO'
+    }));
+    
+    const response = await fetch('/.netlify/functions/save-to-sharepoint', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(postsWithNames)
+    });
+    
+    const result = await response.json();
+    
+    if(response.ok){
+      showToast(`✓ ${result.count} post(s) saved to SharePoint`,'ok');
+    } else {
+      console.error('Export error:', result);
+      showToast('Export failed: ' + (result.error || 'Unknown error'),'warn');
+    }
+  } catch(error){
+    console.error('Export error:', error);
+    showToast('Network error. Check console for details.','warn');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '📊 Export to SharePoint';
+  }
+}
+
+</script>
+</body>
+</html>

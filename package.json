@@ -1,0 +1,13 @@
+{
+  "name": "postflow-sharepoint-integration",
+  "version": "1.0.0",
+  "description": "PostFlow social media approval app with SharePoint Excel export",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"No tests specified\""
+  },
+  "keywords": ["netlify", "sharepoint", "microsoft-graph"],
+  "author": "Abdallah Itani",
+  "license": "MIT",
+  "dependencies": {}
+}

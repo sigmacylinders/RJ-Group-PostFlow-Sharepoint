@@ -1,0 +1,29 @@
+# SharePoint Excel File Setup Instructions
+
+## Create this file in SharePoint:
+
+Location: /sites/YourSite/Shared Documents/PostFlow/PostFlowData.xlsx
+
+## Sheet1 - Column Headers (Row 1):
+
+| A | B | C | D | E | F | G | H | I | J | K | L | M | N | O | P | Q | R | S | T |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Timestamp | PostID | Platform | Caption | ImageName | ManagerName | ManagerRating_Clarity | ManagerRating_Tone | ManagerRating_Visual | ManagerRating_Timing | ManagerRating_Value | CEOName | CEORating_Clarity | CEORating_Tone | CEORating_Visual | CEORating_Timing | CEORating_Value | CEOComment | Status | ScheduledTime |
+
+## Important: Convert to Table
+
+After creating the headers:
+1. Select all the headers (Row 1, columns A-T)
+2. Go to Insert → Table (or Ctrl+T)
+3. Check "My table has headers"
+4. Click OK
+5. Name the table "Table1" (Table Design → Table Name)
+
+This is REQUIRED for the Microsoft Graph API to append rows.
+
+## Sample Data Format (for testing):
+
+| Timestamp | PostID | Platform | Caption | ImageName | ManagerName | ManagerRating_Clarity | ManagerRating_Tone | ManagerRating_Visual | ManagerRating_Timing | ManagerRating_Value | CEOName | CEORating_Clarity | CEORating_Tone | CEORating_Visual | CEORating_Timing | CEORating_Value | CEOComment | Status | ScheduledTime |
+|-----------|--------|----------|---------|-----------|-------------|----------------------|-------------------|---------------------|---------------------|---------------------|---------|------------------|----------------|-----------------|-----------------|----------------|------------|--------|---------------|
+| 2025-04-28T10:00:00Z | 1 | LinkedIn, Instagram | Amazing product launch! | product.jpg | John Manager | 5 | 4 | 5 | 4 | 5 | Jane CEO | 5 | 5 | 4 | 5 | 5 | Great post! | approved | 2025-04-30T09:00:00Z |
+
