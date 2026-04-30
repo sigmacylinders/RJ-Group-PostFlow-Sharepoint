@@ -38,11 +38,11 @@ exports.handler = async (event) => {
 
     // Validate environment variables
     const requiredEnvVars = [
-      'AZURE_CLIENT_ID',
-      'AZURE_CLIENT_SECRET',
-      'AZURE_TENANT_ID',
-      'SHAREPOINT_SITE_ID',
-      'SHAREPOINT_FILE_PATH'
+      '8ea5ffd6-a221-4a2d-aee7-0512dabaaa5b',
+      'nf18Q~Dd-si52-Ubht63pC6NTHmxHFpvdlDh5bkm',
+      '776f4a14-19a7-47fa-a5d8-ae2061115db4',
+      'https://lbsigmacylinders.sharepoint.com/sites/GroupIT',
+      'https://lbsigmacylinders.sharepoint.com/:x:/r/sites/GroupIT/Shared%20Documents/PostFlow/PostFlowData.xlsx?d=w6f15eed4259a48478af79c5b63914575&csf=1&web=1&e=xQc1TC'
     ];
 
     for (const envVar of requiredEnvVars) {
